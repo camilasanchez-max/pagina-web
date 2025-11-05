@@ -1,0 +1,271 @@
+/* Variables de colores institucionales */
+:root {
+    --color-verde: #228B22;
+    --color-vinotinto: #8B0000;
+    --color-blanco: #FFFFFF;
+    --color-dorado: #FFD700;
+    --color-negro: #000000;
+    --color-gris-claro: #F5F5F5;
+    --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transicion: all 0.3s ease;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.6;
+    color: var(--color-negro);
+    background: linear-gradient(135deg, var(--color-gris-claro) 0%, var(--color-blanco) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, var(--color-verde) 0%, var(--color-vinotinto) 100%);
+    color: var(--color-blanco);
+    padding: 1.5rem 0;
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+/* Navegación */
+nav {
+    text-align: center;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.menu li a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    transition: var(--transicion);
+    border: 2px solid transparent;
+}
+
+.menu li a:hover {
+    background-color: var(--color-blanco);
+    color: var(--color-verde);
+    border-color: var(--color-dorado);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 3rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor del himno */
+.container {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.himno {
+    background: var(--color-blanco);
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.himno h2 {
+    color: var(--color-verde);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.himno h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-verde), var(--color-vinotinto));
+    border-radius: 2px;
+}
+
+.autor {
+    text-align: center;
+    font-style: italic;
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Estrofas */
+.container-centrado {
+    margin: 2rem 0;
+}
+
+.estrofa {
+    background: var(--color-gris-claro);
+    padding: 2rem;
+    border-radius: 10px;
+    border-left: 5px solid var(--color-verde);
+    box-shadow: var(--sombra);
+    transition: var(--transicion);
+}
+
+.estrofa:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.estrofa h3 {
+    text-align: center;
+    color: var(--color-vinotinto);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.estrofa p {
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* Estilo especial para el coro */
+.container-centrado:first-of-type .estrofa {
+    background: linear-gradient(90deg, var(--color-verde) 0%, var(--color-vinotinto) 100%);
+    border-left: 5px solid var(--color-dorado);
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.3);
+}
+
+.container-centrado:first-of-type .estrofa h3,
+.container-centrado:first-of-type .estrofa p {
+    color: var(--color-blanco);
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer */
+footer {
+    background: var(--color-negro);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .menu {
+        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .menu li a {
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+    }
+
+    .himno {
+        padding: 2rem 1rem;
+    }
+
+    .himno h2 {
+        font-size: 2rem;
+    }
+
+    .estrofa {
+        padding: 1.5rem;
+    }
+
+    .estrofa p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+    main {
+        padding: 2rem 0.5rem;
+    }
+
+    .himno {
+        padding: 1.5rem 1rem;
+    }
+
+    .himno h2 {
+        font-size: 1.5rem;
+    }
+
+    .estrofa h3 {
+        font-size: 1.2rem;
+    }
+
+    .estrofa p {
+        font-size: 0.95rem;
+    }
+}

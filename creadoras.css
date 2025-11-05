@@ -1,0 +1,409 @@
+/* Variables de colores institucionales */
+:root {
+    /* Colores principales del escudo */
+    --verde-hoja: #007E4F;
+    --azul-ciencia: #005C80;
+    --cian-quimico: #009CDE;
+    --gris-acero: #3A3D40;
+    --amarillo-dorado: #F8B500;
+    --azul-escudo: #006D6D;
+    --azul-claro-escudo: #A0E6E1;
+    
+    /* Colores complementarios */
+    --color-verde: #228B22;
+    --color-vinotinto: #8B0000;
+    --color-blanco: #FFFFFF;
+    --color-dorado: #FFD700;
+    --color-negro: #000000;
+    --color-gris-claro: #F5F5F5;
+    --color-texto: #003344;
+    
+    /* Utilidades */
+    --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transicion: all 0.3s ease;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background: linear-gradient(135deg, var(--color-gris-claro) 0%, var(--color-blanco) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, var(--color-verde) 0%, var(--color-vinotinto) 100%);
+    color: var(--color-blanco);
+    padding: 1.5rem 0;
+    box-shadow: var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+}
+
+/* Navegación */
+nav {
+    text-align: center;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.menu li a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    transition: var(--transicion);
+    border: 2px solid transparent;
+}
+
+.menu li a:hover {
+    background-color: var(--color-blanco);
+    color: var(--color-verde);
+    border-color: var(--color-dorado);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 3rem 1rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.creadoras {
+    background: var(--color-blanco);
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.creadoras h2 {
+    color: var(--color-verde);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.creadoras h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-verde), var(--color-vinotinto));
+    border-radius: 2px;
+}
+
+.introduccion {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+/* Tarjetas de Creadoras */
+.creadora-card {
+    display: flex;
+    gap: 2rem;
+    margin: 3rem 0;
+    padding: 2rem;
+    background: var(--color-gris-claro);
+    border-radius: 15px;
+    border-left: 5px solid var(--verde-hoja);
+    box-shadow: var(--sombra);
+    transition: var(--transicion);
+}
+
+.creadora-card:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-left-color: var(--amarillo-dorado);
+}
+
+.creadora-card:nth-child(even) {
+    flex-direction: row-reverse;
+    border-left: none;
+    border-right: 5px solid var(--azul-ciencia);
+}
+
+.creadora-card:nth-child(even):hover {
+    transform: translateX(-8px);
+    border-right-color: var(--amarillo-dorado);
+}
+
+.creadora-imagen {
+    flex-shrink: 0;
+}
+
+.creadora-imagen img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--color-blanco);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: var(--transicion);
+}
+
+.creadora-imagen img:hover {
+    transform: scale(1.05);
+    border-color: var(--amarillo-dorado);
+}
+
+.creadora-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.creadora-info h3 {
+    color: var(--azul-ciencia);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.rol {
+    color: var(--color-vinotinto);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.descripcion {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+.habilidades {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.habilidad {
+    background: linear-gradient(135deg, var(--verde-hoja), var(--azul-ciencia));
+    color: var(--color-blanco);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--sombra);
+    transition: var(--transicion);
+}
+
+.habilidad:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 126, 79, 0.3);
+}
+
+/* Secciones adicionales */
+.mision-section,
+.agradecimientos-section {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--azul-claro-escudo) 0%, var(--color-blanco) 100%);
+    border-radius: 15px;
+    border-left: 5px solid var(--cian-quimico);
+    box-shadow: var(--sombra);
+}
+
+.mision-section h3,
+.agradecimientos-section h3 {
+    color: var(--azul-ciencia);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.mision-section p,
+.agradecimientos-section p {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Footer */
+footer {
+    background: var(--color-negro);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .menu {
+        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .menu li a {
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+    }
+
+    .creadoras {
+        padding: 2rem 1rem;
+    }
+
+    .creadoras h2 {
+        font-size: 2rem;
+    }
+
+    .creadora-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .creadora-card:nth-child(even) {
+        flex-direction: column;
+        border-left: 5px solid var(--azul-ciencia);
+        border-right: none;
+    }
+
+    .creadora-card:hover,
+    .creadora-card:nth-child(even):hover {
+        transform: translateY(-5px);
+    }
+
+    .creadora-imagen {
+        margin: 0 auto;
+    }
+
+    .creadora-imagen img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .creadora-info {
+        align-items: center;
+    }
+
+    .descripcion {
+        text-align: center;
+    }
+
+    .habilidades {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+    main {
+        padding: 2rem 0.5rem;
+    }
+
+    .creadoras {
+        padding: 1.5rem 1rem;
+    }
+
+    .creadoras h2 {
+        font-size: 1.5rem;
+    }
+
+    .introduccion {
+        font-size: 1rem;
+    }
+
+    .creadora-imagen img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .creadora-info h3 {
+        font-size: 1.5rem;
+    }
+
+    .rol {
+        font-size: 1rem;
+    }
+
+    .descripcion {
+        font-size: 1rem;
+    }
+
+    .mision-section h3,
+    .agradecimientos-section h3 {
+        font-size: 1.5rem;
+    }
+
+    .mision-section p,
+    .agradecimientos-section p {
+        font-size: 1rem;
+    }
+}
